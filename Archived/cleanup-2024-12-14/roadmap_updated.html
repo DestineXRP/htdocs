@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Destin Network – Roadmap (v1.0)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0; padding: 0;
+            background-color: #ffffff;
+            color: #000000;
+        }
+
+        header {
+            background-color: #222;
+            color: #fff;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 900;
+        }
+
+        #datetime-location {
+            font-size: 14px;
+            text-align: right;
+            line-height: 1.4;
+        }
+
+        main {
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .color-block {
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px auto;
+            font-size: 16px;
+            text-align: left;
+            box-shadow: 0 0 10px rgba(0,0,0,0.25);
+            color: #fff;
+        }
+
+        .block-blue    { background-color: #007BFF; }
+        .block-teal    { background-color: #20C997; color: #000; }
+        .block-purple  { background-color: #6F42C1; }
+        .block-orange  { background-color: #FD7E14; color: #000; }
+        .block-dark    { background-color: #343A40; }
+
+        h1, h2, h3 { margin-top: 0; }
+
+        ul { margin: 8px 0 0 20px; padding: 0; }
+        li { margin-bottom: 6px; }
+
+        .page-nav {
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .page-nav a {
+            margin-right: 15px;
+            text-decoration: none;
+            color: #007BFF;
+            font-weight: bold;
+        }
+        .page-nav a:hover { text-decoration: underline; }
+
+        .tag {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-right: 6px;
+        }
+        .tag-high { background-color: #DC3545; color:#fff; }
+        .tag-medium { background-color: #FFC107; color:#000; }
+        .tag-low { background-color: #28A745; color:#fff; }
+
+        .tag-status {
+            background-color:#17A2B8;
+            color:#fff;
+        }
+
+        .item-title { font-weight: bold; }
+        .notes { font-size: 13px; opacity: 0.9; }
+
+        .dark-mode { background-color:#121212; color:#e0e0e0; }
+        .dark-mode header { background-color:#000; }
+        .dark-mode .page-nav a { color:#66b2ff; }
+        .dark-mode .color-block { box-shadow:0 0 12px rgba(255,255,255,0.15); }
+
+        .dark-mode-toggle {
+            margin-left: 10px;
+            padding: 5px 10px;
+            background-color:#444;
+            border:none;
+            border-radius:6px;
+            color:white;
+            cursor:pointer;
+            font-size:12px;
+        }
+        .dark-mode-toggle:hover { background-color:#666; }
+    </style>
+
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+            const datetime = now.toLocaleString('fr-CA', {
+                dateStyle:'medium',
+                timeStyle:'short'
+            });
+            document.getElementById('datetime').textContent = datetime;
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        window.addEventListener('load', () => {
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+        });
+    </script>
+</head>
+
+<body>
+<header>
+    <div>
+        <strong>Destin Network – Roadmap</strong><br>
+        <span style="font-size:13px; opacity:0.85;">Version 1.0</span>
+    </div>
+    <div id="datetime-location">
+        <span id="datetime"></span><br>
+        Montréal, QC
+        <button class="dark-mode-toggle" onclick="toggleDarkMode()">Dark Mode</button>
+    </div>
+</header>
+
+<main>
+
+    <div class="page-nav">
+        <a href="index.html">&larr; Back to Home</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="#purpose">Purpose</a>
+        <a href="#planned">Planned</a>
+        <a href="#in-progress">In Progress</a>
+        <a href="#completed">Completed</a>
+    </div>
+
+    <section id="purpose" class="color-block block-teal">
+        <h2>Purpose of the Roadmap</h2>
+        <p>This page serves as the structured roadmap for the Destin Network intranet system.</p>
+        <ul>
+            <li>Track ideas, improvements, and system upgrades.</li>
+            <li>Support PMI project-management practices.</li>
+            <li>Organize future features into clear categories.</li>
+            <li>Document technical evolution across the platform.</li>
+        </ul>
+    </section>
+
+    <section id="planned" class="color-block block-blue">
+        <h2>Planned Enhancements</h2>
+        <ul>
+            <li>
+                <span class="item-title">Create destin.css & destin.js</span><br>
+                <span class="tag tag-high">High</span>
+                <span class="tag-status">Not Started</span><br>
+                <span class="notes">
+                    Extract shared CSS/JS used by index.html, agenda.html, and roadmap.html.
+                    This makes the system scalable and professional.
+                </span>
+            </li>
+
+            <li>
+                <span class="item-title">Job Application Counter</span><br>
+                <span class="tag tag-high">High</span>
+                <span class="tag-status">Not Started</span><br>
+                <span class="notes">
+                    Example: “Applications this week: 0 / 3”.
+                    Use localStorage to save weekly progress.
+                </span>
+            </li>
+
+            <li>
+                <span class="item-title">Daily Checklist (Turns Green)</span><br>
+                <span class="tag tag-high">High</span>
+                <span class="tag-status">Not Started</span><br>
+                <span class="notes">
+                    A checklist for daily health and productivity routines.
+                    When items are checked, they turn green.
+                </span>
+            </li>
+
+            <li>
+                <span class="item-title">JSON-Driven Content</span><br>
+                <span class="tag tag-medium">Medium</span>
+                <span class="tag-status">Not Started</span><br>
+                <span class="notes">
+                    Allow home sections (projects, tasks, links) to be loaded from a JSON file.
+                </span>
+            </li>
+        </ul>
+    
+<li>Release Notes Template</li>
+<li>Project Charter Template</li>
+<li>Roadmap v2.0 Redesign</li>
+<li>Intranet Folder Structure</li>
+<li>Master README.md for XAMPP Site</li>
+</section>
+
+    <section id="in-progress" class="color-block block-orange">
+        <h2>In Progress</h2>
+        <p class="notes">Nothing active yet — updates will appear here when new work begins.</p>
+    </section>
+
+    <section id="completed" class="color-block block-purple">
+        <h2>Completed Milestones</h2>
+        <ul>
+            <li>
+                <span class="item-title">Created roadmap.html (v1.0)</span><br>
+                <span class="tag tag-low">Low</span>
+                <span class="tag-status">Done</span><br>
+                <span class="notes">
+                    The initial system roadmap page has been created and linked to your intranet.
+                </span>
+            </li>
+
+            <li>
+                <span class="item-title">Added Agenda Page</span><br>
+                <span class="tag tag-low">Low</span>
+                <span class="tag-status">Done</span><br>
+                <span class="notes">
+                    agenda.html created — includes live time-based agenda logic.
+                </span>
+            </li>
+        </ul>
+    </section>
+
+    <section class="color-block block-dark">
+        <h2>Notes for Future Project Growth</h2>
+        <ul>
+            <li>All roadmap items can be converted into tasks with IDs (e.g., R-001, R-002).</li>
+            <li>Use this page as a long-term vision tool for your intranet.</li>
+            <li>You can bring roadmap.html back to ChatGPT anytime to update it.</li>
+        </ul>
+    </section>
+
+</main>
+</body>
+</html>

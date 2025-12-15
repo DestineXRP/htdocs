@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>DESTIN Vibrant Homepage</title>
+
+<script>
+        function updateDateTime() {
+            const now = new Date();
+            const datetime = now.toLocaleString('fr-CA', { dateStyle: 'medium', timeStyle: 'short' });
+            document.getElementById('datetime').textContent = datetime;
+        }
+
+        setInterval(updateDateTime, 1000);
+        window.onload = updateDateTime;
+    </script>
+
+<script>
+    function toggleDarkMode() {
+        document.body.classList.toggle("dark-mode");
+    }
+</script>
+</head>
+<body>
+
+<div class="floating-menu">
+<strong>Quick Navigation</strong>
+<a href="#header">Header</a>
+<a href="#welcome">Welcome</a>
+<a href="#projects">Projects</a>
+<a href="#links">Quick Links</a>
+<a href="#tasks">Task List</a>
+<a href="#ai">Top AIs</a>
+<a href="#local-ai">Local AI Tools</a>
+<a href="#test">Test Block</a>
+<button class="dark-mode-toggle" onclick="toggleDarkMode()">Toggle Dark Mode</button>
+</div>
+<strong>Quick Navigation</strong>
+<a href="#header">Header</a>
+<a href="#welcome">Welcome</a>
+<a href="#projects">Projects</a>
+<a href="#links">Quick Links</a>
+<a href="#tasks">Task List</a>
+<a href="#ai">Top AIs</a>
+<a href="#local-ai">Local AI Tools</a>
+<a href="#test">Test Block</a>
+
+<header>
+<div><strong>Destin Network</strong></div>
+<div id="datetime-location">
+<span id="datetime"></span><br/>
+            Montréal, QC
+        </div>
+</header>
+<main>
+<div class="color-block block-blue" id="header">Section 001: HEADER</div>
+<div class="color-block block-green" id="welcome">Section 003: WELCOME MESSAGE<br/><br/>Welcome to the Destin Network</div>
+<div class="color-block block-yellow" id="projects">
+            Section 004: PROJECTS MENU<br/><br/>
+<ul style="list-style: none; padding: 0; text-align: left;">
+<li>• Project Alpha</li>
+<li>• Project Beta</li>
+<li>• Project Gamma</li>
+</ul>
+</div>
+<div class="color-block block-cyan" id="links">
+            Section 005: QUICK LINKS<br/><br/>
+<div class="quick-links">
+<a href="https://chat.openai.com/" target="_blank">ChatGPT</a>
+<a href="https://outlook.live.com/" target="_blank">Outlook</a>
+<a href="https://www.google.com/" target="_blank">Google</a>
+</div>
+</div>
+<div class="color-block block-orange" id="tasks">
+            Section 006: TASK LIST<br/><br/>
+<ol style="text-align: left; max-width: 600px; margin: 0 auto;">
+<li>Call Dad</li>
+<li>Follow up on Google Tasks</li>
+<li>Follow up on Bash Board</li>
+<li>Follow up on Master List</li>
+<li>Follow up on the InnERvoice project</li>
+</ol>
+</div>
+<div class="color-block block-purple" id="ai">
+            Section 007: TOP AI LINKS<br/><br/>
+<ul style="list-style: none; padding: 0; text-align: left;">
+<li><a href="https://chat.openai.com" target="_blank">ChatGPT (OpenAI)</a></li>
+<li><a href="https://claude.ai" target="_blank">Claude (Anthropic)</a></li>
+<li><a href="https://gemini.google.com" target="_blank">Gemini (Google)</a></li>
+<li><a href="https://copilot.microsoft.com" target="_blank">Copilot (Microsoft)</a></li>
+<li><a href="https://perplexity.ai" target="_blank">Perplexity AI</a></li>
+</ul>
+</div>
+<div class="color-block block-red" id="local-ai">
+            Section 008: LOCAL AI TOOLS<br/><br/>
+<ul style="list-style: none; padding: 0; text-align: left;">
+<li>ShellGPT – chat from terminal</li>
+<li>Ollama – ChatGPT-like models offline</li>
+<li>OpenAI Python SDK – full script control</li>
+</ul>
+</div>
+<div class="color-block block-dark" id="test">
+            ✅ CSS IS WORKING — This is your red/black test block added to your main homepage.
+        </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Destin Network – Full Agenda</title>
+<style>
+    body { font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace; margin:0; padding:0; background:#121212; color:#00FF00; transition:background 0.3s, color 0.3s; }
+    body.dark-mode { background:#121212; color:#00FF00; }
+    header { background:#222; color:white; padding:20px; display:flex; justify-content:space-between; align-items:center; }
+    .toggle-btn { background:#444; color:white; padding:8px 14px; border-radius:6px; cursor:pointer; }
+    .color-block { padding:20px; margin:20px; border-radius:10px; }
+    .block-blue { background:#dbe8ff; }
+    .block-green { background:#dbffe1; }
+    .block-yellow { background:#fff8d1; }
+    body.dark-mode .block-blue { background:#2d3a55; }
+    body.dark-mode .block-green { background:#2e5034; }
+    body.dark-mode .block-yellow { background:#5a5325; }
+    h2 { margin-top:0; }
+    ul { margin-left:20px; }
+    .priority { color:#d4a017; font-weight:bold; }
+    .job-counter { font-size:1.2em; margin-top:10px; }
+</style>
+<script>
+    function toggleDarkMode() {
+        document.body.classList.toggle('dark-mode');
+        localStorage.setItem('dn_dark', document.body.classList.contains('dark-mode') ? '1' : '0');
+    }
+    function loadDarkMode() {
+        if (localStorage.getItem('dn_dark') === '1') {
+            document.body.classList.add('dark-mode');
+        }
+    }
+    function toggleCheck(id) {
+        const el = document.getElementById(id);
+        el.checked = !el.checked;
+        localStorage.setItem(id, el.checked ? '1' : '0');
+    }
+    function loadChecks() {
+        document.querySelectorAll('input[type=checkbox]').forEach(cb => {
+            cb.checked = localStorage.getItem(cb.id) === '1';
+        });
+    }
+    function incJob() {
+        let v = parseInt(localStorage.getItem('job_apps') || '0') + 1;
+        localStorage.setItem('job_apps', v);
+        document.getElementById('jobCount').innerText = v;
+    }
+    function resetJob() {
+        localStorage.setItem('job_apps', 0);
+        document.getElementById('jobCount').innerText = 0;
+    }
+    function loadJob() {
+        document.getElementById('jobCount').innerText = localStorage.getItem('job_apps') || 0;
+    }
+    window.onload = function() {
+        loadDarkMode();
+        loadChecks();
+        loadJob();
+    }
+</script>
+</head>
+<body class="dark-mode">
+
+<header>
+    <h1>Destin Network – Agenda</h1>
+    <div class="toggle-btn" onclick="toggleDarkMode()">Toggle Dark Mode</div>
+</header>
+
+<section class="color-block block-green">
+    <h2>Daily Checklist</h2>
+    <ul>
+        <li><label><input id="chk1" type="checkbox" onclick="toggleCheck('chk1')"> Hot water with lemon</label></li>
+        <li><label><input id="chk2" type="checkbox" onclick="toggleCheck('chk2')"> Agenda review</label></li>
+        <li><label><input id="chk3" type="checkbox" onclick="toggleCheck('chk3')"> Calendar deep-clean</label></li>
+        <li><label><input id="chk4" type="checkbox" onclick="toggleCheck('chk4')"> Journal entry</label></li>
+        <li><label><input id="chk5" type="checkbox" onclick="toggleCheck('chk5')"> Evening reflection</label></li>
+    </ul>
+</section>
+
+<section class="color-block block-yellow">
+    <h2>Daily Routines</h2>
+    <ul>
+        <li>Morning clothes selection</li>
+        <li>Morning first actions</li>
+        <li>Night first actions</li>
+    </ul>
+</section>
+
+<section class="color-block block-blue">
+    <h2>Job Application Tracker</h2>
+    <div class="job-counter">Applications this week: <span id="jobCount">0</span></div>
+    <button onclick="incJob()">+1 Application</button>
+    <button onclick="resetJob()">Reset</button>
+</section>
+
+<section class="color-block block-blue">
+    <h2>Weekly Missions</h2>
+    <p>Organized by operational category. Priority items marked with ⭐.</p>
+
+    <h3>A. Security & Operations</h3>
+    <ul>
+        <li><span class="priority">⭐ #1</span> Prepare and send the security submission for the December 31st event (20 agents).</li>
+        <li>Create a security team for the December 31st deployment at Salon D'Armée.</li>
+        <li>Assign 2 agents for Restaurant Kamuy on December 31st.</li>
+        <li>Promote the December 31st event for Kamuy Restaurant featuring DJ Garfardi & Chef Paul Toussaint.</li>
+        <li><span class="priority">⭐ #7</span> Secret East-Task meeting with Salon D'Armée.</li>
+    </ul>
+
+    <h3>B. Health & Personal Development</h3>
+    <ul>
+        <li><span class="priority">⭐ #2</span> Develop a nutrition-focused health program with Carol.</li>
+        <li>Create detailed morning & evening routine.</li>
+    </ul>
+
+    <h3>C. Home & Creative Work</h3>
+    <ul>
+        <li>Home cleaning & studio creation.</li>
+    </ul>
+
+    <h3>D. Financial Management</h3>
+    <ul>
+        <li><span class="priority">⭐ #9</span> Create financial report.</li>
+        <li>List all bills.</li>
+        <li>Update Quicken (personal & business).</li>
+    </ul>
+
+    <h3>E. Procurement & Operations Support</h3>
+    <ul>
+        <li>Create procurement list.</li>
+    </ul>
+</section>
+
+<footer style="text-align:center; padding:20px; opacity:0.7;">
+    Destin Network © 2025
+</footer>
+
+</body>
+</html>

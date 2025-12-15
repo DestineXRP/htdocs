@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DESTIN Vibrant Homepage</title>
+    <style>
+        /* CYBER EFFECTS */
+        body { 
+            font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace; 
+            margin: 0; padding: 0; 
+            background-color: #000000; 
+            color: #00FF00;
+            text-shadow: 0 0 5px #00FF00, 0 0 10px #00FF00;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Scanline overlay effect */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 255, 0, 0.03) 0px,
+                rgba(0, 255, 0, 0.03) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 9999;
+            animation: scanlines 8s linear infinite;
+        }
+
+        @keyframes scanlines {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(10px); }
+        }
+
+        /* Glowing headers */
+        h1, h2, h3, strong {
+            color: #00FF00;
+            text-shadow: 0 0 10px #00FF00, 0 0 20px #00FF00, 0 0 30px #00FF00;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px #00FF00, 0 0 10px #00FF00, 0 0 15px #00FF00; }
+            to { text-shadow: 0 0 10px #00FF00, 0 0 20px #00FF00, 0 0 30px #00FF00, 0 0 40px #00FF00; }
+        }
+
+        /* Terminal cursor blink */
+        .cursor::after {
+            content: '█';
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Cyber borders with glow */
+        .color-block {
+            border-radius: 0;
+            padding: 20px;
+            margin: 30px auto;
+            max-width: 800px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            border: 2px solid #00FF00;
+            box-shadow: 0 0 10px #00FF00, inset 0 0 10px rgba(0, 255, 0, 0.1);
+            background-color: rgba(0, 20, 0, 0.5);
+            color: #00FF00;
+            position: relative;
+        }
+
+        .color-block::before {
+            content: '[ ';
+            color: #00FF00;
+        }
+
+        .color-block::after {
+            content: ' ]';
+            color: #00FF00;
+        }
+
+        header { 
+            background-color: #000; 
+            color: #00FF00; 
+            padding: 10px 20px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            border-bottom: 2px solid #00FF00;
+            box-shadow: 0 2px 10px #00FF00;
+        }
+        #datetime-location { font-size: 14px; text-align: right; color: #00FF00; }
+        main { padding: 40px 20px; }
+        .block-blue { background-color: #007BFF; }
+        .block-green { background-color: #28A745; }
+        .block-yellow { background-color: #FFC107; color: #000; }
+        .block-cyan { background-color: #17A2B8; }
+        .block-orange { background-color: #FD7E14; color: #000; }
+        .block-purple { background-color: #6F42C1; }
+        .block-red { background-color: #DC3545; }
+        .block-teal { background-color: #20C997; color: #000; }
+        .block-dark { background-color: #343A40; }
+
+        .quick-links a { 
+            margin: 0 15px; 
+            text-decoration: none; 
+            color: #00FF00; 
+            font-weight: bold;
+            text-shadow: 0 0 5px #00FF00;
+            border: 1px solid #00FF00;
+            padding: 5px 10px;
+            transition: all 0.3s;
+        }
+        .quick-links a:hover { 
+            background-color: #00FF00;
+            color: #000;
+            box-shadow: 0 0 15px #00FF00;
+        }
+
+        .dark-mode { background-color: #121212; color: #00FF00; }
+        .dark-mode .color-block { box-shadow: 0 0 12px rgba(255,255,255,0.1); }
+        .dark-mode-toggle {
+            margin-top: 10px; padding: 6px 12px; background-color: #444; border: none;
+            border-radius: 6px; color: white; cursor: pointer; font-size: 13px;
+        }
+        .dark-mode-toggle:hover { background-color: #666; }
+
+        /* CLASSIC MODE - Turns off ALL cyber effects */
+        body.classic-mode {
+            background-color: #121212 !important;
+            color: #e0e0e0 !important;
+            text-shadow: none !important;
+        }
+
+        body.classic-mode::before {
+            display: none !important; /* Remove scanlines */
+        }
+
+        body.classic-mode h1,
+        body.classic-mode h2,
+        body.classic-mode h3,
+        body.classic-mode strong {
+            color: #fff !important;
+            text-shadow: none !important;
+            animation: none !important;
+        }
+
+        body.classic-mode .color-block {
+            border-radius: 12px !important;
+            border: none !important;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3) !important;
+            background-color: #007BFF !important;
+            color: #fff !important;
+        }
+
+        body.classic-mode .color-block::before,
+        body.classic-mode .color-block::after {
+            content: '' !important; /* Remove brackets */
+        }
+
+        body.classic-mode header {
+            background-color: #222 !important;
+            color: #fff !important;
+            border-bottom: none !important;
+            box-shadow: none !important;
+        }
+
+        body.classic-mode #datetime-location {
+            color: #fff !important;
+        }
+
+        body.classic-mode .quick-links a {
+            color: #fff !important;
+            text-shadow: none !important;
+            border: none !important;
+            padding: 0 !important;
+        }
+
+        body.classic-mode .quick-links a:hover {
+            background-color: transparent !important;
+            color: #fff !important;
+            text-decoration: underline !important;
+            box-shadow: none !important;
+        }
+
+        body.classic-mode .floating-menu {
+            background-color: rgba(0,0,0,0.85) !important;
+            color: white !important;
+            border: none !important;
+            border-radius: 10px !important;
+            box-shadow: none !important;
+        }
+
+        body.classic-mode .floating-menu a {
+            color: #00d8ff !important;
+            border-left: none !important;
+            text-shadow: none !important;
+        }
+
+        body.classic-mode .floating-menu a:hover {
+            text-decoration: underline !important;
+            padding-left: 3px !important;
+        }
+
+        body.classic-mode .cursor::after {
+            display: none !important; /* Remove blinking cursor */
+        }
+    </style>
+
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+            const datetime = now.toLocaleString('fr-CA', { dateStyle: 'medium', timeStyle: 'short' });
+            document.getElementById('datetime').textContent = datetime;
+        }
+        setInterval(updateDateTime, 1000);
+        window.onload = function() {
+            updateDateTime();
+            loadTheme();
+        }
+
+        function toggleDarkMode() { document.body.classList.toggle("dark-mode"); }
+
+        // CYBER MODE TOGGLE
+        function toggleCyberMode() {
+            document.body.classList.toggle('classic-mode');
+            const isClassic = document.body.classList.contains('classic-mode');
+            localStorage.setItem('theme_mode', isClassic ? 'classic' : 'cyber');
+            
+            // Update button text
+            const btn = document.getElementById('themeToggle');
+            btn.textContent = isClassic ? '⚡ CYBER MODE' : '📄 CLASSIC MODE';
+        }
+
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme_mode');
+            if (savedTheme === 'classic') {
+                document.body.classList.add('classic-mode');
+                document.getElementById('themeToggle').textContent = '⚡ CYBER MODE';
+            }
+        }
+    </script>
+
+    <style>
+        .floating-menu {
+            position: fixed; top: 50px; left: 20px;
+            background-color: rgba(0,0,0,0.95);
+            color: #00FF00;
+            padding: 15px;
+            border: 2px solid #00FF00;
+            box-shadow: 0 0 20px #00FF00;
+            z-index: 1000;
+            font-size: 14px;
+            max-width: 200px;
+        }
+        .floating-menu strong {
+            display: block;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #00FF00;
+            padding-bottom: 5px;
+        }
+        .floating-menu a {
+            color: #00FF00;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            padding: 3px 5px;
+            border-left: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        .floating-menu a:hover {
+            border-left: 2px solid #00FF00;
+            padding-left: 10px;
+            text-shadow: 0 0 10px #00FF00;
+        }
+    </style>
+</head>
+
+<body class="dark-mode">
+
+<div class="floating-menu">
+    <strong>Quick Navigation</strong>
+    <a href="#header">Header</a>
+    <a href="#welcome">Welcome</a>
+    <a href="#projects">Projects</a>
+    <a href="#links">Quick Links</a>
+    <a href="#tasks">Task List</a>
+    <a href="#ai">Top AIs</a>
+    <a href="#local-ai">Local AI Tools</a>
+    <a href="#test">Test Block</a>
+
+    <!-- Added Agenda Page link -->
+    <a href="tasks.html" style="color:#FF00FF;">✓ Task Manager</a>
+    <a href="change-log.html" style="color:#FFA500;">📋 Change Log</a>
+    <a href="agenda.html" style="color:#00ff99;">Agenda Page</a>
+    <a href="roadmap_v1.1.html" style="color:#00ff99;">Roadmap</a>
+
+    <button class="dark-mode-toggle" onclick="toggleCyberMode()" id="themeToggle">📄 CLASSIC MODE</button>
+</div>
+
+<header>
+    <div>
+        <pre style="margin: 0; line-height: 1; font-size: 10px;">
+ ██████╗ ███████╗███████╗████████╗██╗███╗   ██╗
+ ██╔══██╗██╔════╝██╔════╝╚══██╔══╝██║████╗  ██║
+ ██║  ██║█████╗  ███████╗   ██║   ██║██╔██╗ ██║
+ ██║  ██║██╔══╝  ╚════██║   ██║   ██║██║╚██╗██║
+ ██████╔╝███████╗███████║   ██║   ██║██║ ╚████║
+ ╚═════╝ ╚══════╝╚══════╝   ╚═╝   ╚═╝╚═╝  ╚═══╝
+        </pre>
+    </div>
+    <div id="datetime-location">
+        <span id="datetime"></span><br>
+        Montréal, QC
+    </div>
+</header>
+
+<main>
+    <div id="header" class="color-block block-blue">Section 001: HEADER</div>
+
+    <div id="welcome" class="color-block">
+        Section 003: WELCOME MESSAGE<br><br>Welcome to the Destin Network<span class="cursor"></span>
+    </div>
+
+    <div id="projects" class="color-block block-yellow">
+        Section 004: PROJECTS MENU<br><br>
+        <ul style="list-style: none; padding: 0; text-align: left;">
+            <li>• Project Alpha</li>
+            <li>• Project Beta</li>
+            <li>• Project Gamma</li>
+        </ul>
+    </div>
+
+    <div id="links" class="color-block block-cyan">
+        Section 005: QUICK LINKS<br><br>
+        <div class="quick-links">
+            <a href="tasks.html" target="_blank" style="color:#FF00FF;">✓ Task Manager</a>
+            <a href="https://chat.openai.com/" target="_blank">ChatGPT</a>
+            <a href="https://outlook.live.com/" target="_blank">Outlook</a>
+            <a href="https://www.google.com/" target="_blank">Google</a>
+
+            <!-- Added Agenda Page link here too -->
+            <a href="agenda.html" target="_blank" style="color:#00ff99;">Agenda Page</a>
+        </div>
+    </div>
+
+    <div id="tasks" class="color-block block-orange">
+        Section 006: TASK LIST<br><br>
+        <ol style="text-align: left; max-width: 600px; margin: 0 auto;">
+            <li>Call Dad</li>
+            <li>Follow up on Google Tasks</li>
+            <li>Follow up on Bash Board</li>
+            <li>Follow up on Master List</li>
+            <li>Follow up on the InnERvoice project</li>
+        </ol>
+    </div>
+
+    <div id="ai" class="color-block block-purple">
+        Section 007: TOP AI LINKS<br><br>
+        <ul style="list-style: none; padding: 0; text-align: left;">
+            <li><a href="https://chat.openai.com" target="_blank">ChatGPT (OpenAI)</a></li>
+            <li><a href="https://claude.ai" target="_blank">Claude (Anthropic)</a></li>
+            <li><a href="https://gemini.google.com" target="_blank">Gemini (Google)</a></li>
+            <li><a href="https://copilot.microsoft.com" target="_blank">Copilot (Microsoft)</a></li>
+            <li><a href="https://perplexity.ai" target="_blank">Perplexity AI</a></li>
+        </ul>
+    </div>
+
+    <div id="local-ai" class="color-block block-red">
+        Section 008: LOCAL AI TOOLS<br><br>
+        <ul style="list-style: none; padding: 0; text-align: left;">
+            <li>ShellGPT – chat from terminal</li>
+            <li>Ollama – ChatGPT-like models offline</li>
+            <li>OpenAI Python SDK – full script control</li>
+        </ul>
+    </div>
+
+    <div id="test" class="color-block block-dark">
+        ✅ CSS IS WORKING — This is your red/black test block added to your main homepage.
+    </div>
+</main>
+
+<footer style="text-align:center; font-size:12px; padding:15px; color:#777; margin-top:40px;">
+    <p>File Location: C:/xampp/htdocs/index.html</p>
+    <p style="color:#28A745; font-weight:bold;">✅ CLEANUP COMPLETE - Files organized by Claude AI | December 14, 2024</p>
+</footer>
+
+</body>
+</html>

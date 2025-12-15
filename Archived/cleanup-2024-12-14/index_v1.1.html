@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DESTIN Vibrant Homepage</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        header { background-color: #222; color: #fff; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }
+        #datetime-location { font-size: 14px; text-align: right; }
+        main { padding: 40px 20px; }
+
+        .color-block {
+            border-radius: 12px; padding: 20px; margin: 30px auto; max-width: 800px;
+            font-size: 18px; font-weight: bold; text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3); color: #fff;
+        }
+        .block-blue { background-color: #007BFF; }
+        .block-green { background-color: #28A745; }
+        .block-yellow { background-color: #FFC107; color: #000; }
+        .block-cyan { background-color: #17A2B8; }
+        .block-orange { background-color: #FD7E14; color: #000; }
+        .block-purple { background-color: #6F42C1; }
+        .block-red { background-color: #DC3545; }
+        .block-teal { background-color: #20C997; color: #000; }
+        .block-dark { background-color: #343A40; }
+
+        .quick-links a { margin: 0 15px; text-decoration: none; color: #fff; font-weight: bold; }
+        .quick-links a:hover { text-decoration: underline; }
+
+        .dark-mode { background-color: #121212; color: #e0e0e0; }
+        .dark-mode .color-block { box-shadow: 0 0 12px rgba(255,255,255,0.1); }
+        .dark-mode-toggle {
+            margin-top: 10px; padding: 6px 12px; background-color: #444; border: none;
+            border-radius: 6px; color: white; cursor: pointer; font-size: 13px;
+        }
+        .dark-mode-toggle:hover { background-color: #666; }
+    </style>
+
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+            const datetime = now.toLocaleString('fr-CA', { dateStyle: 'medium', timeStyle: 'short' });
+            document.getElementById('datetime').textContent = datetime;
+        }
+        setInterval(updateDateTime, 1000);
+        window.onload = updateDateTime;
+
+        function toggleDarkMode() { document.body.classList.toggle("dark-mode"); }
+    </script>
+
+    <style>
+        .floating-menu {
+            position: fixed; top: 50px; left: 20px;
+            background-color: rgba(0,0,0,0.85); color: white;
+            padding: 15px; border-radius: 10px; z-index: 1000;
+            font-size: 14px; max-width: 200px;
+        }
+        .floating-menu a {
+            color: #00d8ff; text-decoration: none; display: block; margin-bottom: 8px;
+        }
+        .floating-menu a:hover { text-decoration: underline; }
+    </style>
+</head>
+
+<body>
+
+<div class="floating-menu">
+    <strong>Quick Navigation</strong>
+    <a href="#header">Header</a>
+    <a href="#welcome">Welcome</a>
+    <a href="#projects">Projects</a>
+    <a href="#links">Quick Links</a>
+    <a href="#tasks">Task List</a>
+    <a href="#ai">Top AIs</a>
+    <a href="#local-ai">Local AI Tools</a>
+    <a href="#test">Test Block</a>
+
+    <!-- Added Agenda Page link -->
+    <a href="agenda.html" style="color:#00ff99;">Agenda Page</a>
+    <a href="roadmap_v1.1.html" style="color:#00ff99;">Roadmap</a>
+
+    <button class="dark-mode-toggle" onclick="toggleDarkMode()">Toggle Dark Mode</button>
+</div>
+
+<header>
+    <div><strong>Destin Network</strong></div>
+    <div id="datetime-location">
+        <span id="datetime"></span><br>
+        Montréal, QC
+    </div>
+</header>
+
+<main>
+    <div id="header" class="color-block block-blue">Section 001: HEADER</div>
+
+    <div id="welcome" class="color-block block-green">
+        Section 003: WELCOME MESSAGE<br><br>Welcome to the Destin Network
+    </div>
+
+    <div id="projects" class="color-block block-yellow">
+        Section 004: PROJECTS MENU<br><br>
+        <ul style="list-style: none; padding: 0; text-align: left;">
+            <li>• Project Alpha</li>
+            <li>• Project Beta</li>
+            <li>• Project Gamma</li>
+        </ul>
+    </div>
+
+    <div id="links" class="color-block block-cyan">
+        Section 005: QUICK LINKS<br><br>
+        <div class="quick-links">
+            <a href="https://chat.openai.com/" target="_blank">ChatGPT</a>
+            <a href="https://outlook.live.com/" target="_blank">Outlook</a>
+            <a href="https://www.google.com/" target="_blank">Google</a>
+
+            <!-- Added Agenda Page link here too -->
+            <a href="agenda.html" target="_blank" style="color:#00ff99;">Agenda Page</a>
+        </div>
+    </div>
+
+    <div id="tasks" class="color-block block-orange">
+        Section 006: TASK LIST<br><br>
+        <ol style="text-align: left; max-width: 600px; margin: 0 auto;">
+            <li>Call Dad</li>
+            <li>Follow up on Google Tasks</li>
+            <li>Follow up on Bash Board</li>
+            <li>Follow up on Master List</li>
+            <li>Follow up on the InnERvoice project</li>
+        </ol>
+    </div>
+
+    <div id="ai" class="color-block block-purple">
+        Section 007: TOP AI LINKS<br><br>
+        <ul style="list-style: none; padding: 0; text-align: left;">
+            <li><a href="https://chat.openai.com" target="_blank">ChatGPT (OpenAI)</a></li>
+            <li><a href="https://claude.ai" target="_blank">Claude (Anthropic)</a></li>
+            <li><a href="https://gemini.google.com" target="_blank">Gemini (Google)</a></li>
+            <li><a href="https://copilot.microsoft.com" target="_blank">Copilot (Microsoft)</a></li>
+            <li><a href="https://perplexity.ai" target="_blank">Perplexity AI</a></li>
+        </ul>
+    </div>
+
+    <div id="local-ai" class="color-block block-red">
+        Section 008: LOCAL AI TOOLS<br><br>
+        <ul style="list-style: none; padding: 0; text-align: left;">
+            <li>ShellGPT – chat from terminal</li>
+            <li>Ollama – ChatGPT-like models offline</li>
+            <li>OpenAI Python SDK – full script control</li>
+        </ul>
+    </div>
+
+    <div id="test" class="color-block block-dark">
+        ✅ CSS IS WORKING — This is your red/black test block added to your main homepage.
+    </div>
+</main>
+
+<footer style="text-align:center; font-size:12px; padding:15px; color:#777; margin-top:40px;">
+    File Location: C:/xampp/htdocs/index.html
+</footer>
+
+</body>
+</html>

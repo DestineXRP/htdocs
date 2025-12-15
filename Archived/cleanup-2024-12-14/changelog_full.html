@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Destin Network – Change Log</title>
+<style>
+    body { font-family: Arial, sans-serif; background:#f4f4f4; margin:0; padding:0; }
+    header { background:#222; color:white; padding:20px; text-align:center; }
+    .timeline { max-width:800px; margin:20px auto; }
+    .log-entry { background:#e6e6e6; padding:15px; border-radius:10px; margin-bottom:15px; cursor:pointer; }
+    .details { display:none; margin-top:10px; }
+</style>
+<script>
+function toggleDetails(id){
+    const s=document.getElementById(id);
+    s.style.display=s.style.display==="block"?"none":"block";
+}
+</script>
+</head>
+<body>
+<header><h1>Destin Network – Change Log</h1></header>
+
+<div class="timeline">
+
+<div class="log-entry" onclick="toggleDetails('d1')">
+<h3>DIA-001 — Weekly Missions Upgrade</h3>
+<div id="d1" class="details">
+<p>Full A–E category structure added.</p>
+</div>
+</div>
+
+<div class="log-entry" onclick="toggleDetails('d2')">
+<h3>DIA-002 — Daily Checklist</h3>
+<div id="d2" class="details">
+<p>Added persistent checklist.</p>
+</div>
+</div>
+
+<div class="log-entry" onclick="toggleDetails('d3')">
+<h3>DIA-003 — Job Tracker</h3>
+<div id="d3" class="details">
+<p>Added application counter + reset.</p>
+</div>
+</div>
+
+<div class="log-entry" onclick="toggleDetails('d4')">
+<h3>DIA-004 — Dark Mode</h3>
+<div id="d4" class="details">
+<p>Persistent dark mode added.</p>
+</div>
+</div>
+
+<div class="log-entry" onclick="toggleDetails('d5')">
+<h3>DIA-005 — Change Log System</h3>
+<div id="d5" class="details">
+<p>Standalone changelog.html created.</p>
+</div>
+</div>
+
+</div>
+
+<footer style="text-align:center; padding:20px; opacity:0.6; font-size:0.85em;">
+    <p><strong>File Location:</strong> C:\xampp\htdocs\changelog_full.html</p>
+    <p>This file is part of the Destin Network Intranet System.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task List System – Project Overview</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 40px;
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            color: #007BFF;
+        }
+        code {
+            background-color: #eee;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        pre {
+            background-color: #eee;
+            padding: 10px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+        section {
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Task List System — Local Web + Flask + SQLite</h1>
+
+    <section>
+        <h2>🔧 Project Structure</h2>
+        <ul>
+            <li><code>tasks.db</code> — SQLite database file to store tasks</li>
+            <li><code>app.py</code> — Flask backend API</li>
+            <li><code>index.html</code> — Local webpage that shows the task list</li>
+            <li><code>add_task.py</code> — (Optional) CLI script to add tasks</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>🛠 Initial Setup</h2>
+        <pre><code>pip install flask
+python app.py</code></pre>
+        <p>This starts the Flask server at <code>http://localhost:5000</code></p>
+    </section>
+
+    <section>
+        <h2>📁 Database Schema (SQLite)</h2>
+        <pre><code>CREATE TABLE tasks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    status TEXT NOT NULL
+);</code></pre>
+    </section>
+
+    <section>
+        <h2>🌐 Flask API (app.py)</h2>
+        <ul>
+            <li><code>GET /tasks</code> — Returns list of tasks as JSON</li>
+            <li><code>POST /tasks</code> — Adds a new task via JSON payload</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>🖥 Front-End Integration</h2>
+        <p>Your <code>index.html</code> will use JavaScript to call the API:</p>
+        <pre><code>fetch('/tasks')
+  .then(response => response.json())
+  .then(data => {
+    // render task list in DOM
+  });</code></pre>
+    </section>
+
+    <section>
+        <h2>🚀 Future Expansion</h2>
+        <ul>
+            <li>🔐 User login and auth</li>
+            <li>🌍 Host Flask on public server</li>
+            <li>📱 Add mobile view</li>
+            <li>🤖 Integrate with AI assistant</li>
+        </ul>
+    </section>
+</body>
+</html>

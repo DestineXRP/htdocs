@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DESTIN - Database Viewer</title>
+    <style>
+        /* CYBER THEME */
+        body {
+            font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+            margin: 0;
+            padding: 0;
+            background-color: #000000;
+            color: #00FF00;
+            text-shadow: 0 0 5px #00FF00;
+        }
+
+        /* Scanline effect */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 255, 0, 0.03) 0px,
+                rgba(0, 255, 0, 0.03) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 9999;
+            animation: scanlines 8s linear infinite;
+        }
+
+        @keyframes scanlines {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(10px); }
+        }
+
+        header {
+            background-color: #000;
+            color: #00FF00;
+            padding: 20px;
+            border-bottom: 2px solid #00FF00;
+            box-shadow: 0 2px 10px #00FF00;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0;
+            text-shadow: 0 0 10px #00FF00, 0 0 20px #00FF00;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px #00FF00, 0 0 10px #00FF00; }
+            to { text-shadow: 0 0 10px #00FF00, 0 0 20px #00FF00, 0 0 30px #00FF00; }
+        }
+
+        .container {
+            max-width: 95%;
+            margin: 20px auto;
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        .controls {
+            background-color: rgba(0, 20, 0, 0.5);
+            border: 2px solid #00FF00;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 10px #00FF00;
+        }
+
+        button {
+            background-color: transparent;
+            color: #00FF00;
+            border: 2px solid #00FF00;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            transition: all 0.3s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        button:hover {
+            background-color: #00FF00;
+            color: #000;
+            box-shadow: 0 0 15px #00FF00;
+        }
+
+        /* Table Styles */
+        .table-container {
+            background-color: rgba(0, 20, 0, 0.5);
+            border: 2px solid #00FF00;
+            padding: 20px;
+            box-shadow: 0 0 10px #00FF00;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: rgba(0, 255, 0, 0.2);
+            color: #00FF00;
+            padding: 12px 8px;
+            text-align: left;
+            border: 1px solid #00FF00;
+            position: sticky;
+            top: 0;
+            font-weight: bold;
+            text-shadow: 0 0 5px #00FF00;
+        }
+
+        td {
+            padding: 10px 8px;
+            border: 1px solid #00FF00;
+            color: #00FF00;
+        }
+
+        tr:hover {
+            background-color: rgba(0, 255, 0, 0.1);
+        }
+
+        /* Row coloring based on status/priority */
+        tr.completed {
+            opacity: 0.5;
+        }
+
+        tr.urgent {
+            background-color: rgba(255, 0, 255, 0.1);
+            animation: urgentPulse 2s infinite;
+        }
+
+        @keyframes urgentPulse {
+            0%, 100% { background-color: rgba(255, 0, 255, 0.1); }
+            50% { background-color: rgba(255, 0, 255, 0.2); }
+        }
+
+        tr.high {
+            background-color: rgba(255, 165, 0, 0.05);
+        }
+
+        /* Status badges */
+        .status-badge {
+            padding: 3px 8px;
+            border: 1px solid;
+            font-size: 11px;
+            display: inline-block;
+        }
+
+        .status-todo { border-color: #00FFFF; color: #00FFFF; }
+        .status-in_progress { border-color: #FFA500; color: #FFA500; }
+        .status-completed { border-color: #00FF00; color: #00FF00; }
+        .status-cancelled { border-color: #FF0000; color: #FF0000; }
+
+        .priority-low { color: #00FFFF; }
+        .priority-medium { color: #00FF00; }
+        .priority-high { color: #FFA500; }
+        .priority-urgent { color: #FF00FF; }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background-color: rgba(0, 20, 0, 0.5);
+            border: 2px solid #00FF00;
+            padding: 15px 20px;
+            box-shadow: 0 0 10px #00FF00;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #00FF00;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* Search box */
+        input[type="text"] {
+            width: 300px;
+            padding: 10px;
+            background-color: #000;
+            border: 1px solid #00FF00;
+            color: #00FF00;
+            font-family: 'JetBrains Mono', monospace;
+            margin-right: 10px;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            box-shadow: 0 0 10px #00FF00;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 10000;
+        }
+
+        /* Column info */
+        .column-info {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: rgba(0, 20, 0, 0.5);
+            border: 2px solid #00FF00;
+            box-shadow: 0 0 10px #00FF00;
+        }
+
+        .column-info code {
+            color: #FF00FF;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 2px 5px;
+            border: 1px solid #FF00FF;
+        }
+    </style>
+</head>
+<body>
+
+<a href="tasks.html" class="back-btn">
+    <button>← BACK TO TASKS</button>
+</a>
+
+<header>
+    <h1>[ DATABASE VIEWER ]</h1>
+    <p>View All Task Data - Raw Table View</p>
+</header>
+
+<div class="container">
+    <!-- Stats -->
+    <div class="stats">
+        <div class="stat-box">
+            <div class="stat-number" id="totalRows">0</div>
+            <div class="stat-label">Total Rows</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number" id="totalColumns">13</div>
+            <div class="stat-label">Columns</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number" id="filteredRows">0</div>
+            <div class="stat-label">Showing</div>
+        </div>
+    </div>
+
+    <!-- Column Information -->
+    <div class="column-info">
+        <strong>📊 TABLE SCHEMA:</strong><br>
+        <code>id</code> | <code>title</code> | <code>description</code> | <code>status</code> | 
+        <code>priority</code> | <code>due_date</code> | <code>created_at</code> | <code>updated_at</code> | 
+        <code>completed_at</code> | <code>category</code> | <code>tags</code> | <code>estimated_hours</code> | 
+        <code>actual_hours</code>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <h3>[ FILTERS & ACTIONS ]</h3>
+        <input type="text" id="searchBox" placeholder="Search tasks..." onkeyup="filterTable()">
+        <button onclick="filterTable()">🔍 SEARCH</button>
+        <button onclick="showAll()">📋 SHOW ALL</button>
+        <button onclick="showByStatus('todo')">📝 TO DO</button>
+        <button onclick="showByStatus('in_progress')">⚙️ IN PROGRESS</button>
+        <button onclick="showByStatus('completed')">✅ COMPLETED</button>
+        <button onclick="showByPriority('urgent')">🚨 URGENT</button>
+        <button onclick="showByPriority('high')">⚠️ HIGH</button>
+        <button onclick="exportToCSV()">💾 EXPORT CSV</button>
+        <button onclick="exportToJSON()">📄 EXPORT JSON</button>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+        <table id="taskTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Due Date</th>
+                    <th>Created At</th>
+                    <th>Updated At</th>
+                    <th>Completed At</th>
+                    <th>Category</th>
+                    <th>Tags</th>
+                    <th>Est. Hours</th>
+                    <th>Actual Hours</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- Data will be loaded here -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // Load tasks from localStorage (same as task manager)
+    let tasks = [];
+
+    function loadTasks() {
+        const saved = localStorage.getItem('destin_tasks');
+        if (saved) {
+            tasks = JSON.parse(saved);
+        } else {
+            // Sample data if nothing saved
+            tasks = [
+                {
+                    id: 1,
+                    title: 'Complete project proposal',
+                    description: 'Write and submit the Q1 project proposal',
+                    status: 'todo',
+                    priority: 'high',
+                    category: 'Work',
+                    dueDate: '2024-12-20',
+                    createdAt: new Date().toISOString(),
+                    tags: 'urgent,deadline',
+                    estimatedHours: 8,
+                    actualHours: null
+                },
+                {
+                    id: 2,
+                    title: 'Review code changes',
+                    description: 'Review pull requests from team',
+                    status: 'in_progress',
+                    priority: 'medium',
+                    category: 'Work',
+                    dueDate: '2024-12-15',
+                    createdAt: new Date().toISOString(),
+                    tags: 'code,review',
+                    estimatedHours: 4,
+                    actualHours: 2
+                },
+                {
+                    id: 3,
+                    title: 'Learn Python async',
+                    description: 'Study asyncio and async/await patterns',
+                    status: 'todo',
+                    priority: 'low',
+                    category: 'Learning',
+                    dueDate: '2024-12-25',
+                    createdAt: new Date().toISOString(),
+                    tags: 'python,learning',
+                    estimatedHours: 10,
+                    actualHours: null
+                },
+                {
+                    id: 4,
+                    title: 'Update website',
+                    description: 'Add new cyber theme to all pages',
+                    status: 'completed',
+                    priority: 'medium',
+                    category: 'Projects',
+                    dueDate: '2024-12-14',
+                    createdAt: new Date().toISOString(),
+                    completedAt: new Date().toISOString(),
+                    tags: 'web,design',
+                    estimatedHours: 6,
+                    actualHours: 5.5
+                }
+            ];
+        }
+    }
+
+    function renderTable(filteredTasks = null) {
+        const tbody = document.getElementById('tableBody');
+        const tasksToShow = filteredTasks || tasks;
+        
+        tbody.innerHTML = tasksToShow.map(task => `
+            <tr class="${task.status} ${task.priority}">
+                <td>${task.id}</td>
+                <td><strong>${task.title}</strong></td>
+                <td>${task.description || '-'}</td>
+                <td><span class="status-badge status-${task.status}">${task.status.replace('_', ' ').toUpperCase()}</span></td>
+                <td class="priority-${task.priority}">${task.priority.toUpperCase()}</td>
+                <td>${task.dueDate || '-'}</td>
+                <td>${formatDate(task.createdAt)}</td>
+                <td>${formatDate(task.updatedAt) || '-'}</td>
+                <td>${formatDate(task.completedAt) || '-'}</td>
+                <td>${task.category || '-'}</td>
+                <td>${task.tags || '-'}</td>
+                <td>${task.estimatedHours || '-'}</td>
+                <td>${task.actualHours || '-'}</td>
+            </tr>
+        `).join('');
+
+        updateStats(tasksToShow.length);
+    }
+
+    function formatDate(dateString) {
+        if (!dateString) return null;
+        const date = new Date(dateString);
+        return date.toLocaleString('fr-CA', { 
+            year: 'numeric', 
+            month: '2-digit', 
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    }
+
+    function updateStats(filteredCount) {
+        document.getElementById('totalRows').textContent = tasks.length;
+        document.getElementById('filteredRows').textContent = filteredCount;
+    }
+
+    function filterTable() {
+        const searchTerm = document.getElementById('searchBox').value.toLowerCase();
+        if (!searchTerm) {
+            renderTable();
+            return;
+        }
+
+        const filtered = tasks.filter(task => 
+            task.title.toLowerCase().includes(searchTerm) ||
+            (task.description && task.description.toLowerCase().includes(searchTerm)) ||
+            (task.category && task.category.toLowerCase().includes(searchTerm)) ||
+            (task.tags && task.tags.toLowerCase().includes(searchTerm))
+        );
+        
+        renderTable(filtered);
+    }
+
+    function showAll() {
+        document.getElementById('searchBox').value = '';
+        renderTable();
+    }
+
+    function showByStatus(status) {
+        const filtered = tasks.filter(task => task.status === status);
+        renderTable(filtered);
+    }
+
+    function showByPriority(priority) {
+        const filtered = tasks.filter(task => task.priority === priority);
+        renderTable(filtered);
+    }
+
+    function exportToCSV() {
+        const headers = ['ID', 'Title', 'Description', 'Status', 'Priority', 'Due Date', 
+                        'Created At', 'Updated At', 'Completed At', 'Category', 'Tags', 
+                        'Est Hours', 'Actual Hours'];
+        
+        let csv = headers.join(',') + '\n';
+        
+        tasks.forEach(task => {
+            const row = [
+                task.id,
+                `"${task.title}"`,
+                `"${task.description || ''}"`,
+                task.status,
+                task.priority,
+                task.dueDate || '',
+                task.createdAt || '',
+                task.updatedAt || '',
+                task.completedAt || '',
+                task.category || '',
+                task.tags || '',
+                task.estimatedHours || '',
+                task.actualHours || ''
+            ];
+            csv += row.join(',') + '\n';
+        });
+
+        downloadFile(csv, 'tasks_export.csv', 'text/csv');
+    }
+
+    function exportToJSON() {
+        const json = JSON.stringify(tasks, null, 2);
+        downloadFile(json, 'tasks_export.json', 'application/json');
+    }
+
+    function downloadFile(content, filename, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        link.click();
+        URL.revokeObjectURL(url);
+    }
+
+    // Initialize
+    loadTasks();
+    renderTable();
+</script>
+
+</body>
+</html>

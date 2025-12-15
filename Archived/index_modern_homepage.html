@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DESTIN — Modern Homepage</title>
+    <style>
+        :root {
+            --primary: #1e90ff;
+            --background: #f4f6f8;
+            --foreground: #ffffff;
+            --text: #333;
+            --accent: #00c896;
+            --radius: 16px;
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            background-color: var(--background);
+            color: var(--text);
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        #datetime-location {
+            font-size: 14px;
+            text-align: right;
+        }
+
+        main {
+            padding: 40px 20px;
+            max-width: 960px;
+            margin: auto;
+        }
+
+        section {
+            background-color: var(--foreground);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+
+        ul, ol {
+            text-align: left;
+            padding-left: 20px;
+        }
+
+        .quick-links a {
+            margin: 0 10px;
+            color: var(--primary);
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .quick-links a:hover {
+            text-decoration: underline;
+        }
+
+        .floating-menu {
+            position: fixed;
+            top: 60px;
+            left: 20px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            font-size: 14px;
+            z-index: 1000;
+        }
+
+        .floating-menu a {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .floating-menu a:hover {
+            text-decoration: underline;
+        }
+
+        .dark-mode {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+
+        .dark-mode section {
+            background-color: #1e1e1e;
+            box-shadow: 0 0 12px rgba(255,255,255,0.1);
+        }
+
+        .dark-mode header {
+            background-color: #222;
+        }
+
+        .dark-mode .floating-menu {
+            background-color: #1e1e1e;
+        }
+
+        .dark-mode-toggle {
+            margin-top: 10px;
+            padding: 6px 12px;
+            background-color: #444;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .dark-mode-toggle:hover {
+            background-color: #666;
+        }
+    </style>
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+            const datetime = now.toLocaleString('fr-CA', { dateStyle: 'medium', timeStyle: 'short' });
+            document.getElementById('datetime').textContent = datetime;
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle("dark-mode");
+        }
+
+        window.onload = updateDateTime;
+        setInterval(updateDateTime, 1000);
+    </script>
+</head>
+<body>
+    <div class="floating-menu">
+        <strong>Navigate</strong>
+        <a href="#header">Header</a>
+        <a href="#welcome">Welcome</a>
+        <a href="#projects">Projects</a>
+        <a href="#links">Quick Links</a>
+        <a href="#tasks">Task List</a>
+        <a href="#ai">Top AIs</a>
+        <a href="#local-ai">Local AI Tools</a>
+        <a href="#test">Test Block</a>
+        <button class="dark-mode-toggle" onclick="toggleDarkMode()">Toggle Dark Mode</button>
+    </div>
+
+    <header id="header">
+        <div><strong>Destin Network</strong></div>
+        <div id="datetime-location">
+            <span id="datetime"></span><br>
+            Montréal, QC
+        </div>
+    </header>
+
+    <main>
+        <section id="welcome">
+            <h2>Welcome</h2>
+            <p>Welcome to the Destin Network. Explore the evolving ideas and systems designed to empower and innovate.</p>
+        </section>
+
+        <section id="projects">
+            <h2>Projects</h2>
+            <ul>
+                <li>Project Alpha</li>
+                <li>Project Beta</li>
+                <li>Project Gamma</li>
+            </ul>
+        </section>
+
+        <section id="links">
+            <h2>Quick Links</h2>
+            <div class="quick-links">
+                <a href="https://chat.openai.com/" target="_blank">ChatGPT</a>
+                <a href="https://outlook.live.com/" target="_blank">Outlook</a>
+                <a href="https://www.google.com/" target="_blank">Google</a>
+            </div>
+        </section>
+
+        <section id="tasks">
+            <h2>Task List</h2>
+            <ol>
+                <li>Call Dad</li>
+                <li>Follow up on Google Tasks</li>
+                <li>Follow up on Bash Board</li>
+                <li>Follow up on Master List</li>
+                <li>Follow up on the InnERvoice project</li>
+            </ol>
+        </section>
+
+        <section id="ai">
+            <h2>Top 5 AI Tools</h2>
+            <ul>
+                <li><a href="https://chat.openai.com" target="_blank">ChatGPT (OpenAI)</a></li>
+                <li><a href="https://claude.ai" target="_blank">Claude (Anthropic)</a></li>
+                <li><a href="https://gemini.google.com" target="_blank">Gemini (Google)</a></li>
+                <li><a href="https://copilot.microsoft.com" target="_blank">Copilot (Microsoft)</a></li>
+                <li><a href="https://perplexity.ai" target="_blank">Perplexity AI</a></li>
+            </ul>
+        </section>
+
+        <section id="local-ai">
+            <h2>Local AI Tools</h2>
+            <ul>
+                <li>ShellGPT – chat from terminal</li>
+                <li>Ollama – ChatGPT-like models offline</li>
+                <li>OpenAI Python SDK – full script control</li>
+            </ul>
+        </section>
+
+        <section id="test">
+            <h2>Test Block</h2>
+            <p>✅ CSS IS WORKING — This is your modern test block styled with elevated UI elements.</p>
+        </section>
+    </main>
+</body>
+</html>

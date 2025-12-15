@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Local Homepage</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #222;
+            color: #fff;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #datetime-location {
+            font-size: 14px;
+            text-align: right;
+        }
+
+        main {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #333;
+        }
+
+        .projects {
+            margin-top: 40px;
+            font-size: 1.2em;
+        }
+
+        .projects li:hover {
+            color: #0066cc;
+            cursor: pointer;
+        }
+
+        .quick-links {
+            margin-top: 20px;
+        }
+
+        .quick-links a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #0066cc;
+            font-weight: bold;
+        }
+
+        .quick-links a:hover {
+            text-decoration: underline;
+        }
+    
+        .section-block {
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            margin: 20px auto;
+            padding: 20px;
+            max-width: 800px;
+            background-color: #f9f9f9;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.05);
+        }
+
+    
+        .color-block {
+            border-radius: 12px;
+            padding: 20px;
+            margin: 30px auto;
+            max-width: 800px;
+            font-size: 16px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+        .block-001 { background-color: #111; color: #fff; border: 4px solid red; }
+        .block-002 { background-color: #1a1a2e; color: #fff; border: 4px solid orange; }
+        .block-003 { background-color: #16213e; color: #fff; border: 4px solid yellow; }
+        .block-004 { background-color: #0f3460; color: #fff; border: 4px solid green; }
+        .block-005 { background-color: #53354a; color: #fff; border: 4px solid cyan; }
+        .block-006 { background-color: #903749; color: #fff; border: 4px solid magenta; }
+        .block-007 { background-color: #e84545; color: #fff; border: 4px solid lime; }
+        .block-008 { background-color: #2b2e4a; color: #fff; border: 4px solid gold; }
+        .block-009 { background-color: #222831; color: #fff; border: 4px solid white; }
+
+    </style>
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+            const datetime = now.toLocaleString('fr-CA', { dateStyle: 'medium', timeStyle: 'short' });
+            document.getElementById('datetime').textContent = datetime;
+        }
+
+        setInterval(updateDateTime, 1000);
+        window.onload = updateDateTime;
+    </script>
+</head>
+<body>
+    <!-- START: SECTION-001 HEADER
+<div style="font-size: 12px; color: gray;"><div class="color-block block-001"><div style="font-size: 12px; color: gray;">Section 001: HEADER</div></div> -->
+<header>
+        <div><strong>Destin Network</strong></div>
+        <div id="datetime-location">
+            <span id="datetime"></span><br>
+            Montréal, QC
+        </div>
+    </header>
+<!-- END: SECTION-001 HEADER</div> -->
+
+    <main>
+<!-- START: SECTION-002 MAIN
+<div style="font-size: 12px; color: gray;">Section 002: MAIN</div> -->
+        <!-- START: SECTION-003 WELCOME_MESSAGE
+<div style="font-size: 12px; color: gray;"><div class="color-block block-002"><div style="font-size: 12px; color: gray;">Section 003: WELCOME MESSAGE</div></div> -->
+<h1>Welcome to the Destin Network</h1>
+<!-- END: SECTION-003 WELCOME_MESSAGE</div> -->
+
+        <!-- START: SECTION-004 PROJECTS_MENU
+<div style="font-size: 12px; color: gray;"><div class="color-block block-003"><div style="font-size: 12px; color: gray;">Section 004: PROJECTS MENU</div></div> -->
+<div class="projects">
+            <h2>List of Projects Menu</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li>• Project Alpha</li>
+                <li>• Project Beta</li>
+                <li>• Project Gamma</li>
+            </ul>
+        </div>
+<!-- END: SECTION-004 PROJECTS_MENU</div> -->
+
+<!-- START: SECTION-005 QUICK_LINKS
+<div style="font-size: 12px; color: gray;"><div class="color-block block-004"><div style="font-size: 12px; color: gray;">Section 005: QUICK LINKS</div></div> -->
+        <div class="quick-links">
+            <a href="https://chat.openai.com/" target="_blank">ChatGPT</a>
+            <a href="https://outlook.live.com/" target="_blank">Outlook</a>
+            <a href="https://www.google.co/" target="_blank">Google</a>
+            <a href="#" title="Learn how to access your local web page from other devices on your network.">How to Make Your Local Web Page Accessible on Your Network</a>
+        </div>
+    
+        <div class="tasks">
+            <h2>Task List / Follow-Up</h2>
+            <ol style="text-align: left; max-width: 600px; margin: 0 auto;">
+                <li>Call Dad</li>
+                <li>Follow up on Google Tasks</li>
+                <li>Follow up on Bash Board</li>
+                <li>Follow up on Master List</li>
+                <li>Follow up on the InnERvoice project (also called, What is the InnERVOice?)</li>
+            </ol>
+        </div>
+
+    
+<!-- START: SECTION-007 TOP_AI_LINKS
+<div style="font-size: 12px; color: gray;"><div class="color-block block-006"><div style="font-size: 12px; color: gray;">Section 007: TOP AI LINKS</div></div> -->
+<div class="top-ai-tools" style="margin-top: 40px;">
+    <h2>Top 5 AI Tools</h2>
+    <ul style="list-style: none; padding: 0; text-align: left; max-width: 600px; margin: 0 auto;">
+        <li><a href="https://chat.openai.com" target="_blank">ChatGPT (OpenAI)</a></li>
+        <li><a href="https://claude.ai" target="_blank">Claude (Anthropic)</a></li>
+        <li><a href="https://gemini.google.com" target="_blank">Gemini (Google)</a></li>
+        <li><a href="https://copilot.microsoft.com" target="_blank">Copilot (Microsoft)</a></li>
+        <li><a href="https://perplexity.ai" target="_blank">Perplexity AI</a></li>
+    </ul>
+</div>
+<!-- END: SECTION-007 TOP_AI_LINKS</div> -->
+
+
+<!-- START: SECTION-008 LOCAL_AI_TOOLS -->
+<div class="local-ai-tools" style="margin-top: 40px;">
+    <h2>Run ChatGPT Locally</h2>
+    <ul style="list-style: none; padding: 0; text-align: left; max-width: 600px; margin: 0 auto;">
+        <li><strong>ShellGPT</strong> – if you want to chat from the terminal</li>
+        <li><strong>Ollama</strong> – if you want ChatGPT-like models fully offline</li>
+        <li><strong>OpenAI Python SDK</strong> – for full control in scripts</li>
+    </ul>
+</div>
+<!-- END: SECTION-008 LOCAL_AI_TOOLS</div> -->
+
+</main>
+</body>
+</html>

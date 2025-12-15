@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Destin Network – Agenda Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        *{box-sizing:border-box;}
+        body{
+            font-family:Arial, sans-serif;
+            margin:0; padding:0;
+            background:#ffffff; color:#000000;
+        }
+        header{
+            background:#222; color:#fff;
+            padding:10px 20px;
+            display:flex; justify-content:space-between; align-items:center;
+            position:sticky; top:0; z-index:900;
+        }
+        #datetime-location{font-size:14px; text-align:right; line-height:1.4;}
+        main{padding:40px 20px; max-width:1000px; margin:0 auto;}
+        .color-block{
+            border-radius:12px; padding:20px; margin:25px auto;
+            font-size:16px; text-align:left;
+            box-shadow:0 0 10px rgba(0,0,0,0.25); color:#fff;
+        }
+        .block-teal{background:#20C997; color:#000;}
+        .block-blue{background:#007BFF;}
+        .block-purple{background:#6F42C1;}
+        .block-orange{background:#FD7E14; color:#000;}
+        .block-dark{background:#343A40;}
+        .page-nav{margin-bottom:15px; font-size:14px;}
+        .page-nav a{
+            margin-right:12px; text-decoration:none;
+            color:#007BFF; font-weight:bold;
+        }
+        .page-nav a:hover{text-decoration:underline;}
+        .status-pill{
+            display:inline-block; padding:4px 10px;
+            border-radius:999px; font-size:12px; font-weight:bold;
+            background:#28A745; color:#fff; margin-left:8px;
+        }
+        .status-pill.evening{background:#6F42C1;}
+        .status-pill.night{background:#343A40;}
+        .status-label{font-size:13px; opacity:0.9;}
+        .checklist{
+            list-style:none; margin-left:0; padding-left:0;
+        }
+        .checklist li{
+            display:flex; align-items:center; gap:8px;
+            padding:6px 8px; border-radius:6px; margin-bottom:6px;
+            background:rgba(0,0,0,0.05);
+            transition:background-color 0.2s, color 0.2s;
+        }
+        .checklist li.done{
+            background:#28A745; color:#fff;
+        }
+        .checklist li.done label{text-decoration:line-through;}
+        .job-counter{
+            display:flex; flex-wrap:wrap; align-items:center;
+            gap:10px; font-size:15px; margin-top:8px;
+        }
+        .job-counter span.value{font-weight:bold; font-size:18px;}
+        .job-counter button{
+            padding:4px 10px; border-radius:6px; border:none;
+            cursor:pointer; font-size:13px;
+        }
+        .job-counter button.increment{background:#007BFF; color:#fff;}
+        .job-counter button.reset{background:#6C757D; color:#fff;}
+        .job-counter button:hover{opacity:0.9;}
+        .dark-mode{background:#121212; color:#e0e0e0;}
+        .dark-mode header{background:#000;}
+        .dark-mode .color-block{box-shadow:0 0 12px rgba(255,255,255,0.15);}
+        .dark-mode .page-nav a{color:#66b2ff;}
+        .dark-mode .checklist li{
+            background:rgba(255,255,255,0.05);
+        }
+        .dark-mode-toggle{
+            margin-left:10px; padding:5px 10px;
+            background:#444; border:none; border-radius:6px;
+            color:white; cursor:pointer; font-size:12px;
+        }
+        .dark-mode-toggle:hover{background:#666;}
+        @media (max-width:768px){
+            main{padding:20px 12px;}
+        }
+    </style>
+
+    <script>
+        function updateDateTime(){
+            const now=new Date();
+            const dt=now.toLocaleString('fr-CA',{dateStyle:'medium',timeStyle:'short'});
+            const el=document.getElementById('datetime');
+            if(el) el.textContent=dt;
+        }
+
+        function updateLiveAgenda(){
+            const hour=new Date().getHours();
+            const focus=document.getElementById('daily-focus');
+            const pill=document.getElementById('focus-pill');
+            const label=document.getElementById('focus-label');
+            if(!focus || !pill || !label) return;
+
+            let text="", pillClass="", labelText="";
+
+            if(hour>=4 && hour<12){
+                text="Morning Focus: hot water with lemon, personal care, meditation, and aligning today’s agenda.";
+                labelText="Morning block – Wellness + Planning";
+            } else if(hour>=12 && hour<20){
+                text="Daytime Focus: admin work, job applications, business planning, and calendar deep-clean.";
+                labelText="Day block – Productivity + Projects";
+            } else if(hour>=20 && hour<24){
+                text="Evening Focus: work shift preparation, security operations, and post-shift decompression.";
+                pillClass="evening";
+                labelText="Evening block – Work + Operations";
+            } else {
+                text="Night Focus: sleep, full recovery, and mental reset for the next cycle.";
+                pillClass="night";
+                labelText="Night block – Recovery";
+            }
+
+            focus.textContent=text;
+            pill.className="status-pill "+pillClass;
+            label.textContent=labelText;
+        }
+
+        function getTodayString(){
+            const now=new Date();
+            return now.toISOString().slice(0,10);
+        }
+
+        function initChecklist(){
+            const items=document.querySelectorAll('.checklist input[type="checkbox"]');
+            const today=getTodayString();
+            const storedDate=localStorage.getItem('agendaChecklistDate');
+            let state={};
+
+            if(storedDate===today){
+                try{
+                    state=JSON.parse(localStorage.getItem('agendaChecklistState')||'{}');
+                }catch(e){state={};}
+            }else{
+                localStorage.setItem('agendaChecklistDate',today);
+                localStorage.removeItem('agendaChecklistState');
+            }
+
+            items.forEach(cb=>{
+                const id=cb.getAttribute('data-id');
+                const li=cb.closest('li');
+
+                if(state[id]){
+                    cb.checked=true;
+                    if(li) li.classList.add('done');
+                }else{
+                    cb.checked=false;
+                    if(li) li.classList.remove('done');
+                }
+
+                cb.addEventListener('change',()=>{
+                    const liItem=cb.closest('li');
+                    if(cb.checked){
+                        liItem.classList.add('done');
+                        state[id]=true;
+                    }else{
+                        liItem.classList.remove('done');
+                        state[id]=false;
+                    }
+                    localStorage.setItem('agendaChecklistState',JSON.stringify(state));
+                });
+            });
+        }
+
+        function loadJobCounter(){
+            const el=document.getElementById('job-count');
+            if(!el) return;
+            let count=parseInt(localStorage.getItem('jobAppsWeekCount')||'0',10);
+            if(isNaN(count)) count=0;
+            el.textContent=count.toString();
+        }
+
+        function incrementJobCounter(){
+            let count=parseInt(localStorage.getItem('jobAppsWeekCount')||'0',10);
+            if(isNaN(count)) count=0;
+            count+=1;
+            localStorage.setItem('jobAppsWeekCount',count.toString());
+            loadJobCounter();
+        }
+
+        function resetJobCounter(){
+            localStorage.setItem('jobAppsWeekCount','0');
+            loadJobCounter();
+        }
+
+        function toggleDarkMode(){
+            document.body.classList.toggle('dark-mode');
+        }
+
+        window.addEventListener('load',()=>{
+            updateDateTime();
+            setInterval(updateDateTime,1000);
+            updateLiveAgenda();
+            setInterval(updateLiveAgenda,5*60*1000);
+            initChecklist();
+            loadJobCounter();
+        });
+    </script>
+</head>
+<body>
+
+<header>
+    <div>
+        <strong>Destin Network – Agenda</strong><br>
+        <span class="status-label" id="focus-label">Live agenda status</span>
+        <span id="focus-pill" class="status-pill">LIVE</span>
+    </div>
+    <div id="datetime-location">
+        <span id="datetime"></span><br>
+        Montréal, QC
+        <button class="dark-mode-toggle" onclick="toggleDarkMode()">Dark Mode</button>
+    </div>
+</header>
+
+<main>
+    <div class="page-nav">
+        <a href="index.html">&larr; Back to Home</a>
+        <a href="#today">Today</a>
+        <a href="#checklist">Checklist</a>
+        <a href="#jobs">Job Counter</a>
+        <a href="#weekly">Weekly Missions</a>
+        <a href="#work">Work Schedule</a>
+        <a href="#events">Upcoming Events</a>
+    </div>
+
+    <section id="today" class="color-block block-teal">
+        <h2>Section 009: Today’s Live Agenda</h2>
+        <p id="daily-focus">Loading your live focus for today...</p>
+
+        <h3>Daily Core Routine</h3>
+        <ul>
+            <li>Morning: Hot water with lemon + personal care.</li>
+            <li>Morning: Review and align your daily agenda.</li>
+            <li>Daily: 20-minute calendar deep-clean (appointments, tasks, follow-ups).</li>
+            <li>Daily: Short journal entry (what you did, what you learned, how you feel).</li>
+        </ul>
+    </section>
+
+    <section id="checklist" class="color-block block-blue">
+        <h2>Today’s Checklist (Turns Green When Done)</h2>
+        <p style="font-size:13px; opacity:0.9;">
+            This checklist resets automatically every day. Progress is stored only for today.
+        </p>
+        <ul class="checklist">
+            <li>
+                <input type="checkbox" data-id="morning-drink" id="chk-morning-drink">
+                <label for="chk-morning-drink">Drink hot water with lemon</label>
+            </li>
+            <li>
+                <input type="checkbox" data-id="agenda-review" id="chk-agenda-review">
+                <label for="chk-agenda-review">Review &amp; align today’s agenda</label>
+            </li>
+            <li>
+                <input type="checkbox" data-id="calendar-clean" id="chk-calendar-clean">
+                <label for="chk-calendar-clean">20-minute calendar deep-clean</label>
+            </li>
+            <li>
+                <input type="checkbox" data-id="journal-entry" id="chk-journal-entry">
+                <label for="chk-journal-entry">Write a short journal entry</label>
+            </li>
+            <li>
+                <input type="checkbox" data-id="evening-review" id="chk-evening-review">
+                <label for="chk-evening-review">Evening review + prepare for sleep</label>
+            </li>
+        </ul>
+    </section>
+
+    <section id="jobs" class="color-block block-orange">
+        <h2>Job Applications This Week</h2>
+        <p>
+            Target: <strong>3 applications per week</strong>.
+            Use this mini-counter to keep yourself accountable.
+        </p>
+        <div class="job-counter">
+            <span>Applications submitted:</span>
+            <span id="job-count" class="value">0</span>
+            <span>/ 3</span>
+            <button class="increment" onclick="incrementJobCounter()">+1 Application</button>
+            <button class="reset" onclick="resetJobCounter()">Reset</button>
+        </div>
+        <p style="font-size:13px; opacity:0.9; margin-top:8px;">
+            Note: This is manual for now (no auto-Monday reset). You can reset at the start of each week.
+        </p>
+    </section>
+
+    <section id="weekly" class="color-block block-purple">
+        <h2>Weekly Missions</h2>
+        <ul>
+            <li>Maintain 4:00–12:00 sleep window as much as possible.</li>
+            <li>Track how your body feels after night shifts.</li>
+            <li>One small improvement in sleep or nutrition per week.</li>
+            <li>Apply to 3 new remote positions per week.</li>
+            <li>Update CV/LinkedIn or portfolio once per week.</li>
+            <li>1 learning block (AI, cybersecurity, Python, etc.).</li>
+            <li>Weekly: Review and connect with contacts (Networking Friday).</li>
+            <li>Weekly: Collaborate on podcast development.</li>
+            <li>Weekly: Address 1 personal concern from your list.</li>
+        </ul>
+    </section>
+
+    <section id="work" class="color-block block-teal">
+        <h2>Work Schedule Overview</h2>
+        <ul>
+            <li><strong>Bistro Ajojo</strong> – Monday &amp; Tuesday: 20:00 to 03:00 (7 hours)</li>
+            <li><strong>Salon d’Armée</strong> – Thursday to Sunday: 22:00 to 03:00 (5 hours)</li>
+        </ul>
+        <p style="font-size:13px; opacity:0.85;">
+            You can edit these lines directly in <code>agenda.html</code> as your contracts change.
+        </p>
+    </section>
+
+    <section id="events" class="color-block block-dark">
+        <h2>Upcoming Events / Fixed Appointments</h2>
+        <ul>
+            <li>Example: Father’s dialysis – [edit dates/time here in the HTML].</li>
+            <li>Example: Family or social event – [add date/time].</li>
+            <li>Example: Client meeting – [add details].</li>
+        </ul>
+        <p style="font-size:13px; opacity:0.8;">
+            Treat each entry like a “milestone”: clear date, time, and purpose.
+        </p>
+    </section>
+</main>
+</body>
+</html>
